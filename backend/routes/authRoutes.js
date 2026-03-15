@@ -11,7 +11,9 @@ const user=new User({email,password:hashed,role});
 await user.save();
 const token=jwt.sign({email,role},process.env.JWT_SECRET);
 res.json({token,role});
-});
+}
+);
+
 
 router.post('/login',async(req,res)=>{
 const {email,password}=req.body;

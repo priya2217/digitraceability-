@@ -29,6 +29,9 @@ app.use("/api", aiRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000; // ✅ fallback to 5000 if PORT missing in .env
-app.listen(PORT, () => {
+app.get("/api", (req, res) => {
+  res.send("API is working");
+});
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`✅ Server running on port ${PORT}`);
 });
